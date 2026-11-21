@@ -1,3 +1,4 @@
+import { useFrame } from "@react-three/fiber";
 import { useAtomValue } from "jotai";
 import { useEffect, useMemo } from "react";
 import { SphereGeometry, Vector3 } from "three";
@@ -5,7 +6,10 @@ import {
   cos,
   dot,
   Fn,
-  normalLocal,
+  mx_noise_float,
+  normalView,
+  positionLocal,
+  positionViewDirection,
   TWO_PI,
   uniform,
   vec3,
@@ -31,6 +35,7 @@ export const Iridenscence = () => {
       b: uniform(new Vector3()),
       c: uniform(new Vector3()),
       d: uniform(new Vector3()),
+      time: uniform(0),
     }),
     [],
   );
@@ -43,7 +48,7 @@ export const Iridenscence = () => {
   }, [uniforms, a, b, c, d]);
 
   const { geom, mat } = useMemo(() => {
-    const geom = new SphereGeometry(1, 64, 64);
+    const geom = new SphereGeometry(1, 32, 32);
     const mat = new MeshBasicNodeMaterial();
 
     // cosine palette: color(t) = a + b * cos(2π * (c * t + d))
@@ -56,11 +61,21 @@ export const Iridenscence = () => {
       return a.add(b.mul(cos(TWO_PI.mul(c.mul(t).add(d)))));
     });
 
-    const t = dot(normalLocal, vec3(0, 1, 1));
+    const rand = vec3(uniforms.time.mul(1).add(2));
+    const thickness = mx_noise_float(positionLocal.mul(10).add(rand))
+      .mul(0.3)
+      .add(1);
+    const cosTheta = dot(normalView, positionViewDirection);
+    const t = thickness.mul(cosTheta);
     const color = cosinePalette(t);
     mat.colorNode = vec4(color, 1);
     return { geom, mat };
   }, [uniforms]);
+
+  useFrame(({ clock }) => {
+    const elapsed = clock.elapsedTime;
+    uniforms.time.value = elapsed;
+  });
 
   return <mesh args={[geom, mat]} />;
 };
