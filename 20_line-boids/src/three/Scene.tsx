@@ -1,14 +1,8 @@
 import { Canvas } from "@react-three/fiber";
 
+/**
+ * three.js の canvas。今は何も置いていない（線と boids を後で置く）。
+ */
 export const Scene = () => {
-  return (
-    <Canvas camera={{ position: [3, 3, 3] }}>
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[5, 5, 5]} intensity={1.5} />
-      <mesh>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="orange" />
-      </mesh>
-    </Canvas>
-  );
+  return <Canvas camera={{ position: [0, 0, 5] }} />;
 };
