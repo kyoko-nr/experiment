@@ -15,7 +15,6 @@ const GREETINGS = [
   "Bonjour !",
 ];
 
-/** leva で選べるイージング */
 const EASES = [
   "none",
   "power1.out",
@@ -28,8 +27,7 @@ const EASES = [
 ];
 
 /**
- * 画面の真ん中に「こんにちは！」を 1 文字ずつフェードインさせる。
- * 全部出たら少し表示してからフェードアウトし、次の言語に切り替える。最後の次は最初に戻る。
+ * 文字の演出
  */
 export const Text = () => {
   const container = useRef<HTMLDivElement>(null);
@@ -54,7 +52,7 @@ export const Text = () => {
   useGSAP(
     () => {
       const tl = gsap.timeline({
-        // 消えきったら次の言語へ。index が変わるとこのタイムラインは片付けられ、次の言語で作り直される
+        // 消えきったら次の言語へ
         onComplete: () => setIndex((i) => (i + 1) % GREETINGS.length),
       });
       tl.to("[data-char]", {
@@ -82,19 +80,16 @@ export const Text = () => {
       ref={container}
       className="pointer-events-none absolute inset-0 flex items-center justify-center"
     >
-      {/* 言語ごとに要素を作り直し、前の言語で付いた opacity を残さない */}
       <h1
         key={index}
         data-greeting
         className="whitespace-pre font-bold text-[min(14vw,9rem)] leading-none"
       >
-        {[...GREETINGS[index]].map((char, i) =>
+        {[...GREETINGS[index]].map((char) =>
           char === " " ? (
             " "
           ) : (
-            // 文字列は固定で並びが変わらないので、位置を key にしてよい
-            // biome-ignore lint/suspicious/noArrayIndexKey: 固定の文字列を分けたもの
-            <span key={i} data-char className="opacity-0">
+            <span key={char} data-char className="opacity-0">
               {char}
             </span>
           ),
