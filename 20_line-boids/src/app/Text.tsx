@@ -85,11 +85,12 @@ export const Text = () => {
         data-greeting
         className="whitespace-pre font-bold text-[min(14vw,9rem)] leading-none"
       >
-        {[...GREETINGS[index]].map((char) =>
+        {[...GREETINGS[index]].map((char, i) =>
           char === " " ? (
             " "
           ) : (
-            <span key={char} data-char className="opacity-0">
+            // biome-ignore lint/suspicious/noArrayIndexKey
+            <span key={i} data-char className="opacity-0">
               {char}
             </span>
           ),
