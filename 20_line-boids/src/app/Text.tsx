@@ -5,14 +5,17 @@ import { useRef, useState } from "react";
 
 gsap.registerPlugin(useGSAP);
 
-/** 順番に表示する「こんにちは！」（日本語・英語・韓国語・スペイン語・中国語・フランス語） */
+/**
+ * 順番に表示する「こんにちは！」（日本語・英語・韓国語・スペイン語・中国語・フランス語）。
+ * font は style.css の @theme で決めた言語ごとの serif 体。lang は同じ漢字を言語に合った字形で出すために付ける
+ */
 const GREETINGS = [
-  "こんにちは！",
-  "Hello!",
-  "안녕하세요!",
-  "¡Hola!",
-  "你好！",
-  "Bonjour !",
+  { text: "こんにちは！", lang: "ja", font: "font-ja" },
+  { text: "Hello!", lang: "en", font: "font-latin" },
+  { text: "안녕하세요!", lang: "ko", font: "font-ko" },
+  { text: "¡Hola!", lang: "es", font: "font-latin" },
+  { text: "你好！", lang: "zh-Hans", font: "font-zh" },
+  { text: "Bonjour !", lang: "fr", font: "font-latin" },
 ];
 
 const EASES = [
@@ -49,6 +52,8 @@ export const Text = () => {
     },
   );
 
+  const greeting = GREETINGS[index];
+
   useGSAP(
     () => {
       const tl = gsap.timeline({
@@ -83,13 +88,14 @@ export const Text = () => {
       <h1
         key={index}
         data-greeting
-        className="whitespace-pre font-bold text-[min(14vw,9rem)] leading-none"
+        lang={greeting.lang}
+        className={`whitespace-pre font-light tracking-tighter text-[min(14vw,9rem)] leading-none ${greeting.font}`}
       >
-        {[...GREETINGS[index]].map((char, i) =>
+        {[...greeting.text].map((char, i) =>
           char === " " ? (
             " "
           ) : (
-            // biome-ignore lint/suspicious/noArrayIndexKey
+            // biome-ignore lint/suspicious/noArrayIndexKey: 同じ文字が 2 回出るので文字では key が重なる。固定の文字列なので位置でよい
             <span key={i} data-char className="opacity-0">
               {char}
             </span>

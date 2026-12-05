@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+/* 言語ごとの serif 体（Google Fonts。index.html で読み込む） */
+@theme {
+  --font-latin: "Noto Serif", serif;
+  --font-ja: "Noto Serif JP", serif;
+  --font-ko: "Noto Serif KR", serif;
+  --font-zh: "Noto Serif SC", serif;
+}
